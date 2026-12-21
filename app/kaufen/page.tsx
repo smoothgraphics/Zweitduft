@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { OfferCard, ProtocolCard, Seal } from "@/components/Brand";
+import { FlaskConical, ScanSearch, Undo2 } from "lucide-react";
+import { IconTile, OfferCard, ProtocolCard, Seal } from "@/components/Brand";
 import { Faq, type QA } from "@/components/Faq";
 import { Art, Footer, Header, Hero, Reassure, Section } from "@/components/Layout";
 import { Waitlist } from "@/components/Waitlist";
@@ -55,9 +56,9 @@ export default function Kaufen() {
           <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-8">
             <h2 className="text-[clamp(36px,4.5vw,56px)] leading-[1.05]">Jeder Flakon mit Prüfprotokoll.</h2>
             <dl className="grid gap-6">
-              <div><dt className="font-serif text-2xl">Was wir prüfen</dt><dd className="mt-1 text-ink-2">Flakon, Etikett, Batch-Code, Sprühkopf, Duftbild, Füllstand und Farbe.</dd></div>
-              <div><dt className="font-serif text-2xl">Was wir nicht prüfen</dt><dd className="mt-1 text-ink-2">Keine Laboranalyse jedes Flakons. Das sagen wir offen.</dd></div>
-              <div><dt className="font-serif text-2xl">Wenn etwas nicht stimmt</dt><dd className="mt-1 text-ink-2">Du bekommst dein Geld zurück, auch die Prüfgebühr von {PRICING.checkFeeEuro} €.</dd></div>
+              <div className="flex gap-4"><IconTile icon={ScanSearch} tone="check" /><div><dt className="font-serif text-2xl">Was wir prüfen</dt><dd className="mt-1 text-ink-2">Flakon, Etikett, Batch-Code, Sprühkopf, Duftbild, Füllstand und Farbe.</dd></div></div>
+              <div className="flex gap-4"><IconTile icon={FlaskConical} /><div><dt className="font-serif text-2xl">Was wir nicht prüfen</dt><dd className="mt-1 text-ink-2">Keine Laboranalyse jedes Flakons. Das sagen wir offen.</dd></div></div>
+              <div className="flex gap-4"><IconTile icon={Undo2} /><div><dt className="font-serif text-2xl">Wenn etwas nicht stimmt</dt><dd className="mt-1 text-ink-2">Du bekommst dein Geld zurück, auch die Prüfgebühr von {PRICING.checkFeeEuro} €.</dd></div></div>
             </dl>
           </div>
           <ProtocolCard className="flex-[1_1_340px]" />

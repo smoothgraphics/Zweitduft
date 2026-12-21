@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -74,12 +74,21 @@ export function OfferCard({ brand, name, meta, fill, notes, saving }: { brand: s
   );
 }
 
-export function Steps({ items }: { items: { title: string; text: string }[] }) {
+/** Icon in einer Pflaumen-Kachel. Ein Stil für alle Seiten. */
+export function IconTile({ icon: Icon, tone = "soft", className }: { icon: LucideIcon; tone?: "soft" | "check" | "dark"; className?: string }) {
+  const tones = { soft: "bg-plum-soft text-plum", check: "bg-check-soft text-check", dark: "bg-white/10 text-lilac" };
+  return <span aria-hidden className={cn("flex size-12 shrink-0 items-center justify-center rounded-xl", tones[tone], className)}><Icon className="size-6" strokeWidth={1.75} /></span>;
+}
+
+export function Steps({ items }: { items: { title: string; text: string; icon?: LucideIcon }[] }) {
   return (
     <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((s, i) => (
         <li key={s.title} className="flex flex-col gap-3 border-t border-ink pt-5">
-          <span className="font-mono text-xs text-ink-3">0{i + 1}</span>
+          <div className="flex items-center justify-between">
+            {s.icon ? <IconTile icon={s.icon} /> : <span />}
+            <span className="font-mono text-xs text-ink-3">0{i + 1}</span>
+          </div>
           <h3 className="text-[26px] leading-tight">{s.title}</h3>
           <p className="text-[15px] leading-relaxed text-ink-2">{s.text}</p>
         </li>

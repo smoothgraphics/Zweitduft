@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Steps } from "@/components/Brand";
+import { Banknote, PackageCheck, Search, Tag } from "lucide-react";
+import { Bottle, Steps } from "@/components/Brand";
 import { Faq, type QA } from "@/components/Faq";
 import { Art, Footer, Header, Hero, Reassure, Section } from "@/components/Layout";
 import { SellFlow } from "@/components/SellFlow";
@@ -76,10 +77,13 @@ export default function Verkaufen() {
             <span className="text-xs font-semibold tracking-[0.14em] text-lilac uppercase">Beispiel-Rechnung</span>
             <h2 className="text-[clamp(36px,4.5vw,56px)] leading-[1.05]">Ein Flakon, drei Wege.</h2>
             <p className="max-w-lg text-lg leading-relaxed text-[#E5D6F2]">Ein Duft mit {EX.newPrice} € Neupreis ist noch zu {EX.fill} % voll. Der anteilige Neupreis ist dann {EX.part} €.</p>
-            <dl className="grid max-w-md grid-cols-[1fr_auto] gap-x-6 gap-y-2 font-mono text-sm">
+            <div className="flex items-end gap-6">
+            <Bottle fill={EX.fill} width={72} tone="dark" />
+            <dl className="grid max-w-md flex-1 grid-cols-[1fr_auto] gap-x-6 gap-y-2 font-mono text-sm">
               <dt className="text-[#E5D6F2]">Ankauf-Dienst (ca. 30 %)</dt><dd>ca. {EX.ankauf} €</dd>
               <dt className="font-semibold text-lilac">{SITE_NAME} (ca. {PRICING.sellerSharePercent} %)</dt><dd className="font-semibold text-lilac">ca. {EX.ours} €</dd>
             </dl>
+            </div>
             <p className="text-sm text-[#E5D6F2]">Die Werte sind Richtwerte aus der Startphase. Den festen Preis bekommst du nach dem Eintrag.</p>
           </div>
           <div className="flex-[1_1_380px]"><Compare /></div>
@@ -88,10 +92,10 @@ export default function Verkaufen() {
         <Section id="ablauf">
           <h2 className="mb-12 text-[clamp(36px,4.5vw,56px)]">So funktioniert&apos;s</h2>
           <Steps items={[
-            { title: "Flakon eintragen", text: "Duft suchen, Füllstand schätzen. Dauert 2 Minuten." },
-            { title: "Preisvorschlag erhalten", text: "Wir melden uns mit einem festen Preis." },
-            { title: "Einschicken", text: "Nach dem Verkauf mit unserem vorbezahlten Label." },
-            { title: "Geld erhalten", text: "Sobald der Flakon die Prüfung besteht." },
+            { icon: Search, title: "Flakon eintragen", text: "Duft suchen, Füllstand schätzen. Dauert 2 Minuten." },
+            { icon: Tag, title: "Preisvorschlag erhalten", text: "Wir melden uns mit einem festen Preis." },
+            { icon: PackageCheck, title: "Einschicken", text: "Nach dem Verkauf mit unserem vorbezahlten Label." },
+            { icon: Banknote, title: "Geld erhalten", text: "Sobald der Flakon die Prüfung besteht." },
           ]} />
         </Section>
 

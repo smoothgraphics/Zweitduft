@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { ProtocolCard } from "@/components/Brand";
+import { Camera, FileCheck2, FlaskConical, ListChecks, ScanSearch, TriangleAlert, UserCheck } from "lucide-react";
+import { IconTile, ProtocolCard } from "@/components/Brand";
 import { Faq, type QA } from "@/components/Faq";
-import { Footer, Header, Hero, Section } from "@/components/Layout";
+import { Art, Footer, Header, Hero, Section } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/site";
 
@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Online-Vorprüfung", text: "Der Verkäufer lädt Pflichtfotos hoch: Flakon von allen Seiten, Boden mit Batch-Code, Sprühkopf und Karton. Wir gleichen den Batch-Code mit dem Hersteller-Muster ab." },
-  { title: "Prüfung im Prüfzentrum", text: "Der Flakon kommt zu uns. Wir prüfen Glas, Gravuren, Etikett, Sprühkopf und Verschluss. Wir vergleichen Farbe und Duftbild mit einem Referenz-Flakon und messen den Füllstand." },
-  { title: "Laboranalyse bei Zweifel", text: "Bei Zweifel, bei sehr hohem Wert und als Stichprobe geht der Flakon ins Labor. Dort vergleicht ein Gaschromatograph den Inhalt mit einem Original." },
-  { title: "Protokoll und Siegel", text: "Jeder geprüfte Flakon bekommt ein Prüfprotokoll mit Fotos und das Siegel „Flakon und Duftbild geprüft“. Erst dann geht er an den Käufer." },
+  { icon: Camera, title: "Online-Vorprüfung", text: "Der Verkäufer lädt Pflichtfotos hoch: Flakon von allen Seiten, Boden mit Batch-Code, Sprühkopf und Karton. Wir gleichen den Batch-Code mit dem Hersteller-Muster ab." },
+  { icon: ScanSearch, title: "Prüfung im Prüfzentrum", text: "Der Flakon kommt zu uns. Wir prüfen Glas, Gravuren, Etikett, Sprühkopf und Verschluss. Wir vergleichen Farbe und Duftbild mit einem Referenz-Flakon und messen den Füllstand." },
+  { icon: FlaskConical, title: "Laboranalyse bei Zweifel", text: "Bei Zweifel, bei sehr hohem Wert und als Stichprobe geht der Flakon ins Labor. Dort vergleicht ein Gaschromatograph den Inhalt mit einem Original." },
+  { icon: FileCheck2, title: "Protokoll und Siegel", text: "Jeder geprüfte Flakon bekommt ein Prüfprotokoll mit Fotos und das Siegel „Flakon und Duftbild geprüft“. Erst dann geht er an den Käufer." },
 ];
 
 const faq: QA[] = [
@@ -31,14 +31,14 @@ export default function SoPruefenWir() {
     <>
       <Header dark />
       <main>
-        <Hero eyebrow="Offen erklärt" title={<>So prüfen wir <em className="text-lilac">jeden</em> Flakon.</>} lead="Die größte Sorge bei gebrauchtem Parfum ist: Ist der Inhalt echt? Hier steht genau, was wir prüfen und was nicht." />
+        <Hero eyebrow="Offen erklärt" title={<>So prüfen wir <em className="text-lilac">jeden</em> Flakon.</>} lead="Die größte Sorge bei gebrauchtem Parfum ist: Ist der Inhalt echt? Hier steht genau, was wir prüfen und was nicht." side={<Art name="hero-kaufen" alt="Parfum-Flakon mit Prüfanhänger und Lupe in einem Bogenfenster" />} />
 
         <Section inner="flex flex-wrap items-start gap-14">
           <ol className="flex min-w-0 flex-[1_1_480px] flex-col">
             {steps.map((s, i) => (
               <li key={s.title} className="relative flex gap-5 pb-10 last:pb-0">
                 {i < steps.length - 1 && <span className="absolute top-10 bottom-0 left-[19px] w-0.5 bg-line" aria-hidden />}
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-check text-white"><Check className="size-5" aria-hidden /></span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-check text-white"><s.icon className="size-5" aria-hidden /></span>
                 <div>
                   <h3 className="text-[28px] leading-tight">{s.title}</h3>
                   <p className="mt-2 leading-relaxed text-ink-2">{s.text}</p>
@@ -53,9 +53,9 @@ export default function SoPruefenWir() {
         </Section>
 
         <Section className="bg-ground" inner="grid gap-10 md:grid-cols-3">
-          <div><h3 className="text-[28px]">Was wir prüfen</h3><p className="mt-2 text-ink-2">Flakon, Etikett, Batch-Code, Sprühkopf, Duftbild, Farbe und Füllstand.</p></div>
-          <div><h3 className="text-[28px]">Grenzen der Prüfung</h3><p className="mt-2 text-ink-2">Ohne Labor können wir eine sehr gute Fälschung nicht in jedem Fall erkennen. Darum gibt es die Geld-zurück-Regel.</p></div>
-          <div><h3 className="text-[28px]">Wer prüft</h3><p className="mt-2 text-ink-2">Geschulte Prüfer mit Referenz-Flakons. Details veröffentlichen wir zum Start.</p></div>
+          <div><IconTile icon={ListChecks} tone="check" className="mb-4" /><h3 className="text-[28px]">Was wir prüfen</h3><p className="mt-2 text-ink-2">Flakon, Etikett, Batch-Code, Sprühkopf, Duftbild, Farbe und Füllstand.</p></div>
+          <div><IconTile icon={TriangleAlert} className="mb-4 bg-white" /><h3 className="text-[28px]">Grenzen der Prüfung</h3><p className="mt-2 text-ink-2">Ohne Labor können wir eine sehr gute Fälschung nicht in jedem Fall erkennen. Darum gibt es die Geld-zurück-Regel.</p></div>
+          <div><IconTile icon={UserCheck} className="mb-4 bg-white" /><h3 className="text-[28px]">Wer prüft</h3><p className="mt-2 text-ink-2">Geschulte Prüfer mit Referenz-Flakons. Details veröffentlichen wir zum Start.</p></div>
         </Section>
 
         <Section>
