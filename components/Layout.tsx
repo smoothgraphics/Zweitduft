@@ -58,7 +58,7 @@ export function Hero({ eyebrow, title, lead, children, side }: { eyebrow: string
           <p className="max-w-xl text-lg leading-relaxed text-[#E5D6F2]">{lead}</p>
           {children}
         </div>
-        {side && <div className="flex flex-[0_1_340px] justify-center">{side}</div>}
+        {side && <div className="flex flex-[1_1_300px] justify-center lg:flex-[0_1_400px]">{side}</div>}
       </div>
     </section>
   );
@@ -66,4 +66,18 @@ export function Hero({ eyebrow, title, lead, children, side }: { eyebrow: string
 
 export function Arch({ children }: { children: React.ReactNode }) {
   return <div className="flex h-[380px] w-[300px] items-end justify-center rounded-t-[160px] rounded-b-2xl bg-night-2 pb-8">{children}</div>;
+}
+
+/** Illustration aus der Figma-Datei „Parfum-Marktplatz Grafiken“. */
+export function Art({ name, alt, className }: { name: "hero-verkaufen" | "hero-kaufen"; alt: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/art/${name}.svg`} alt={alt} width={800} height={1000} fetchPriority="high" className={cn("h-auto w-full max-w-[280px] sm:max-w-[400px]", className)} />;
+}
+
+export function Reassure({ items, dark }: { items: string[]; dark?: boolean }) {
+  return (
+    <ul className={cn("flex flex-wrap gap-x-5 gap-y-1 text-sm", dark ? "text-[#E5D6F2]" : "text-ink-2")}>
+      {items.map((t) => <li key={t} className="flex items-center gap-2"><span aria-hidden className={cn("size-1.5 rounded-full", dark ? "bg-lilac" : "bg-check")} />{t}</li>)}
+    </ul>
+  );
 }

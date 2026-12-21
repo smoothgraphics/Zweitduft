@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Bottle, ProtocolCard, Seal, Steps } from "@/components/Brand";
+import { ProtocolCard, Seal, Steps } from "@/components/Brand";
 import { Faq, type QA } from "@/components/Faq";
-import { Arch, Footer, Header, Hero, Section } from "@/components/Layout";
+import { Art, Footer, Header, Hero, Section } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/site";
 
@@ -22,7 +22,7 @@ export default function Home() {
           eyebrow="Bald in Deutschland · Jetzt vormerken"
           title={<>Ein zweites Leben für <em className="text-lilac">große</em> Düfte.</>}
           lead="Angebrochene Original-Flakons kaufen und verkaufen. Jeder Flakon wird geprüft, bevor er den Besitzer wechselt."
-          side={<Arch><Bottle fill={70} width={150} tone="dark" label="Flakon, zu 70 Prozent gefüllt" /></Arch>}
+          side={<Art name="hero-verkaufen" alt="Drei Parfum-Flakons mit unterschiedlichem Füllstand in einem Bogenfenster" />}
         >
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="light"><Link href="/verkaufen">Flakon verkaufen</Link></Button>

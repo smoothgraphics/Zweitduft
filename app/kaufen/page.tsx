@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { OfferCard, ProtocolCard, Seal } from "@/components/Brand";
 import { Faq, type QA } from "@/components/Faq";
-import { Footer, Header, Hero, Section } from "@/components/Layout";
+import { Art, Footer, Header, Hero, Reassure, Section } from "@/components/Layout";
 import { Waitlist } from "@/components/Waitlist";
 import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/site";
@@ -34,11 +34,13 @@ export default function Kaufen() {
           eyebrow="Bald in Deutschland · Wunschliste offen"
           title={<>Luxusdüfte gebraucht. <em className="text-lilac">Geprüft</em> statt gehofft.</>}
           lead="Angebrochene Original-Flakons von Creed bis Xerjoff. Jeder Flakon geht vor dem Versand durch unsere Prüfung."
+          side={<Art name="hero-kaufen" alt="Parfum-Flakon mit Prüfanhänger und Lupe in einem Bogenfenster" />}
         >
           <div className="flex flex-wrap items-center gap-4">
             <Button asChild variant="light"><a href="#wunschliste">Wunschliste anlegen</a></Button>
             <Seal className="bg-white/10 text-white" />
           </div>
+          <Reassure dark items={["Kostenlos", "Unverbindlich", "Kein Konto nötig"]} />
         </Hero>
 
         <Section>
@@ -63,7 +65,8 @@ export default function Kaufen() {
 
         <Section id="wunschliste" className="scroll-mt-16" inner="max-w-3xl">
           <h2 className="mb-3 text-[clamp(36px,4.5vw,56px)] leading-none">Deine Wunschliste</h2>
-          <p className="mb-8 text-lg text-ink-2">Wir melden uns, sobald geprüfte Flakons deiner Lieblingshäuser da sind.</p>
+          <p className="mb-4 text-lg text-ink-2">Wir melden uns, sobald geprüfte Flakons deiner Lieblingshäuser da sind.</p>
+          <div className="mb-8"><Reassure items={["Jeder Flakon mit Prüfprotokoll", "Geld zurück, wenn etwas nicht stimmt", "Abmeldung jederzeit"]} /></div>
           <Waitlist />
         </Section>
 
