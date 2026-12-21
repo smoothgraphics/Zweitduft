@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Check, Input, Label, Select } from "@/components/ui/field";
 import { Slider } from "@/components/ui/slider";
 import { ToggleChip, ToggleGroup } from "@/components/ui/toggle-group";
-import type { Fragrance } from "@/lib/fragrances";
+import { refPrice, type Fragrance } from "@/lib/fragrances";
 import { PRICING, SIZES } from "@/lib/site";
 import { submitLead, track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ export function SellFlow() {
   const [brand, setBrand] = useState("");
   const [size, setSize] = useState("100 ml");
   const [fill, setFill] = useState(75);
-  const [newPrice, setNewPrice] = useState("");
+  const [typedPrice, setTypedPrice] = useState<string | null>(null);
   const [box, setBox] = useState(false);
   const [eu, setEu] = useState(false);
   const [email, setEmail] = useState("");
@@ -46,6 +46,9 @@ export function SellFlow() {
       track("form_start");
     }
   };
+  // Richtpreis aus der Liste, bis der Verkäufer selbst einen Preis eintippt.
+  const guide = refPrice(scent, size);
+  const newPrice = typedPrice ?? (guide ? String(guide) : "");
   const est = useMemo(() => estimate(Number(newPrice), fill), [newPrice, fill]);
   const brandName = scent?.brand || brand.trim();
 
@@ -92,7 +95,7 @@ export function SellFlow() {
             <div className="flex flex-col gap-5" onFocusCapture={touch}>
               <div className="flex flex-col gap-1.5">
                 <span className="text-[15px] font-semibold">Welcher Duft?</span>
-                <ScentSearch value={scent} onChange={setScent} />
+                <ScentSearch value={scent} onChange={(f) => { setScent(f); setTypedPrice(null); }} />
               </div>
               {scent && !scent.brand && <Label>Marke<Input value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="z. B. Creed" /></Label>}
               <Label>Größe<Select value={size} onChange={(e) => setSize(e.target.value)}>{SIZES.map((s) => <option key={s}>{s}</option>)}</Select></Label>
@@ -114,7 +117,8 @@ export function SellFlow() {
               </div>
               <Label>
                 Was hat der Flakon neu gekostet? (ca. €)
-                <Input value={newPrice} onChange={(e) => setNewPrice(e.target.value.replace(/\D/g, "").slice(0, 5))} inputMode="numeric" placeholder="z. B. 280" />
+                <Input value={newPrice} onChange={(e) => setTypedPrice(e.target.value.replace(/\D/g, "").slice(0, 5))} inputMode="numeric" placeholder="z. B. 280" />
+                {guide && typedPrice === null && <span className="text-[13px] font-normal text-ink-3">Richtpreis im Handel für {size}. Du kannst den Wert ändern.</span>}
               </Label>
               <div className="flex flex-col gap-3">
                 <Check checked={box} onChange={(e) => setBox(e.target.checked)}>Originalkarton vorhanden</Check>
@@ -147,7 +151,7 @@ export function SellFlow() {
           <p className="font-serif text-[52px] leading-none">{est ? `${est.low} – ${est.high} €` : "– €"}</p>
           <div className="h-2 rounded-full bg-white/15"><div className="h-full rounded-full bg-lilac transition-all" style={{ width: `${fill}%` }} /></div>
           <p className="text-[13px] leading-relaxed text-[#E5D6F2]">
-            {est ? `Unverbindlich. Ankauf-Dienste zahlen dafür ca. ${est.ankauf} €.` : "Gib in Schritt 2 den Neupreis an, dann rechnen wir."}
+            {est ? `Unverbindlich. Ankauf-Dienste zahlen dafür ca. ${est.ankauf} €.` : (scent ? "Für diesen Duft haben wir noch keinen Richtpreis. Gib in Schritt 2 den Neupreis an." : "Die Schätzung erscheint, sobald du einen Duft wählst.")}
           </p>
         </aside>
       </div>
