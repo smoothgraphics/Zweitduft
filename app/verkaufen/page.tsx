@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Faq, FaqJsonLd, PriceCompare, Steps, TrustBar, type QA } from "@/components/Blocks";
-import { Footer, Header } from "@/components/Header";
-import { SellForm } from "@/components/SellForm";
-import { PRICING } from "@/lib/site";
+import { Steps } from "@/components/Brand";
+import { Faq, type QA } from "@/components/Faq";
+import { Footer, Header, Hero, Section } from "@/components/Layout";
+import { SellFlow } from "@/components/SellFlow";
+import { Button } from "@/components/ui/button";
+import { PRICING, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Parfum verkaufen: Mehr Erlös für angebrochene Flakons",
@@ -13,62 +15,65 @@ export const metadata: Metadata = {
 const faq: QA[] = [
   { q: "Was kostet der Verkauf?", a: `Eintragen ist kostenlos. Beim Verkauf behalten wir ${PRICING.commissionPercent} % vom Verkaufspreis ein.` },
   { q: "Welche Flakons nehmt ihr?", a: `Original-Flakons aus dem Handel in der EU mit einem Wert ab ca. ${PRICING.minValueEuro} €. Keine Tester, keine Abfüllungen, keine Duftzwillinge.` },
+  { q: "Wie genau ist die Schätzung?", a: "Sie ist eine grobe Spanne aus Neupreis und Füllstand. Den festen Preis schlagen wir dir nach dem Eintrag vor." },
   { q: "Wer zahlt den Versand?", a: "Du bekommst ein vorbezahltes Label von uns." },
   { q: "Was passiert bei einer Fälschung?", a: "Der Verkauf findet nicht statt. Die genauen Regeln legen wir vor dem Start fest." },
-  { q: "Wann startet ihr?", a: "Bald. Wer sich einträgt, erfährt es zuerst und bekommt als Erste:r einen Preisvorschlag." },
 ];
+
+function Compare() {
+  const rows = [
+    { label: "Ankauf-Dienste", w: "30%", note: "ca. 25–35 % vom Neupreis", cls: "bg-white/25" },
+    { label: "Kleinanzeigen, Vinted", w: "45%", note: "möglich, aber Käufer fürchten Fakes", cls: "bg-[repeating-linear-gradient(90deg,rgba(255,255,255,.35)_0_6px,transparent_6px_10px)]" },
+    { label: SITE_NAME, w: `${PRICING.sellerSharePercent}%`, note: `ca. ${PRICING.sellerSharePercent} % vom anteiligen Neupreis`, cls: "bg-lilac" },
+  ];
+  return (
+    <div className="flex w-full flex-col gap-5 rounded-2xl bg-night-2 p-7">
+      {rows.map((r) => (
+        <div key={r.label} className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-sm"><span className="font-semibold">{r.label}</span><span className="text-[#E5D6F2]">{r.note}</span></div>
+          <div className="h-3 rounded-full bg-white/10"><div className={`h-full rounded-full ${r.cls}`} style={{ width: r.w }} /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Verkaufen() {
   return (
     <>
-      <Header cta={{ href: "#formular", label: "Flakon eintragen" }} />
-      <main>
-        <section className="hero">
-          <div className="wrap hero__in">
-            <div className="hero__text stack">
-              <span className="pill">Bald in Deutschland · Jetzt vormerken</span>
-              <h1>Dein Parfum ist mehr wert als 30 %.</h1>
-              <p className="lead">Verkaufe angebrochene Original-Flakons an echte Liebhaber. Wir prüfen jeden Flakon. Du bekommst dein Geld nach der Prüfung.</p>
-              <div className="row">
-                <a href="#formular" className="btn btn--primary">Flakon eintragen</a>
-                <a href="#ablauf" className="btn btn--secondary">So funktioniert&apos;s</a>
-              </div>
-            </div>
-            <div className="hero__side"><PriceCompare /></div>
+      <Header dark cta={{ href: "#formular", label: "Preis schätzen" }} />
+      <main className="pb-24 lg:pb-0">
+        <Hero
+          eyebrow="Bald in Deutschland · Jetzt vormerken"
+          title={<>Dein Parfum ist mehr wert als <em className="text-lilac">{"30\u00a0%."}</em></>}
+          lead="Verkaufe angebrochene Original-Flakons an echte Liebhaber. Wir prüfen jeden Flakon. Du bekommst dein Geld nach der Prüfung."
+          side={<Compare />}
+        >
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="light"><a href="#formular">Preis schätzen</a></Button>
+            <Button asChild variant="ghostLight"><a href="#ablauf">So funktioniert&apos;s</a></Button>
           </div>
-        </section>
+        </Hero>
 
-        <section id="ablauf" className="section">
-          <div className="wrap stack">
-            <h2>So funktioniert&apos;s</h2>
-            <Steps items={[
-              { title: "Flakon eintragen", text: "Marke, Duft und Füllstand. Dauert 2 Minuten." },
-              { title: "Preisvorschlag erhalten", text: "Wir melden uns mit einem fairen Preis." },
-              { title: "Einschicken", text: "Nach dem Verkauf mit unserem vorbezahlten Label." },
-              { title: "Geld erhalten", text: "Sobald der Flakon die Prüfung besteht." },
-            ]} />
-            <TrustBar />
+        <Section id="formular" className="scroll-mt-16 bg-ground">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-[clamp(36px,4.5vw,56px)] leading-none">Was ist dein Flakon wert?</h2>
+            <p className="max-w-sm text-sm text-ink-2"><strong className="text-ink">Nicht erlaubt:</strong> Tester, Abfüllungen, Duftzwillinge.</p>
           </div>
-        </section>
+          <SellFlow />
+        </Section>
 
-        <section id="formular" className="section section--ground">
-          <div className="wrap row" style={{ gap: 48, alignItems: "flex-start" }}>
-            <div className="stack-s" style={{ flex: "1 1 320px" }}>
-              <h2>Flakon eintragen</h2>
-              <p className="lead" style={{ fontSize: 17 }}>Wir starten bald. Trag deinen Flakon jetzt ein. Du bekommst als Erste:r einen Preisvorschlag.</p>
-              <p className="small muted"><strong style={{ color: "var(--ink)" }}>Nicht erlaubt:</strong> Tester, Abfüllungen, Duftzwillinge.</p>
-            </div>
-            <div style={{ flex: "999 1 560px", minWidth: 0 }}><SellForm /></div>
-          </div>
-        </section>
+        <Section id="ablauf">
+          <h2 className="mb-12 text-[clamp(36px,4.5vw,56px)]">So funktioniert&apos;s</h2>
+          <Steps items={[
+            { title: "Flakon eintragen", text: "Duft suchen, Füllstand schätzen. Dauert 2 Minuten." },
+            { title: "Preisvorschlag erhalten", text: "Wir melden uns mit einem festen Preis." },
+            { title: "Einschicken", text: "Nach dem Verkauf mit unserem vorbezahlten Label." },
+            { title: "Geld erhalten", text: "Sobald der Flakon die Prüfung besteht." },
+          ]} />
+        </Section>
 
-        <section className="section">
-          <div className="wrap" style={{ maxWidth: 860 }}>
-            <h2 style={{ marginBottom: 16 }}>Häufige Fragen</h2>
-            <Faq items={faq} />
-          </div>
-        </section>
-        <FaqJsonLd items={faq} />
+        <Section className="bg-ground"><Faq items={faq} /></Section>
       </main>
       <Footer />
     </>

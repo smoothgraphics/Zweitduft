@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Footer, Header } from "@/components/Header";
+import { Footer, Header } from "@/components/Layout";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Datenschutz", robots: { index: false } };
@@ -9,9 +9,9 @@ export default function Datenschutz() {
   return (
     <>
       <Header />
-      <main className="section">
-        <div className="wrap prose">
-          <h1>Datenschutzerklärung</h1>
+      <main className="py-20">
+        <div className="mx-auto max-w-3xl px-6 [&_h1]:text-5xl [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-3xl [&_p]:leading-relaxed [&_p]:text-ink-2">
+          <h1 className="text-5xl">Datenschutzerklärung</h1>
           <p><strong>Entwurf, vor dem Livegang prüfen.</strong></p>
           <h2>Verantwortlicher</h2>
           <p>[Name, Anschrift, E-Mail wie im Impressum]</p>

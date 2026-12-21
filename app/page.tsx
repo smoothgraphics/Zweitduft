@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { Faq, FaqJsonLd, Seal, Steps, TrustBar, type QA } from "@/components/Blocks";
-import { Bottle } from "@/components/Bottle";
-import { Footer, Header } from "@/components/Header";
+import { ArrowRight } from "lucide-react";
+import { Bottle, ProtocolCard, Seal, Steps } from "@/components/Brand";
+import { Faq, type QA } from "@/components/Faq";
+import { Arch, Footer, Header, Hero, Section } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/site";
 
 const faq: QA[] = [
   { q: "Was ist das hier?", a: "Ein Marktplatz für angebrochene Original-Flakons. Verkäufer tragen ihren Flakon ein, wir prüfen ihn, Käufer bekommen einen geprüften Duft zum fairen Preis." },
-  { q: "Wie prüft ihr die Echtheit?", a: "Wir prüfen Flakon, Etikett, Batch-Code, Duftbild und Füllstand. Eine Laboranalyse machen wir nur bei Zweifeln. Details stehen auf der Seite „So prüfen wir“." },
+  { q: "Wie prüft ihr die Echtheit?", a: "Wir prüfen Flakon, Etikett, Batch-Code, Sprühkopf und Duftbild. Bei Zweifel geht der Flakon ins Labor. Details stehen auf der Seite „So prüfen wir“." },
   { q: "Was kostet es?", a: `Eintragen ist kostenlos. Verkäufer zahlen ${PRICING.commissionPercent} % Provision beim Verkauf. Käufer zahlen ${PRICING.checkFeeEuro} € Prüfgebühr pro Flakon.` },
   { q: "Wann startet ihr?", a: "Bald. Wer sich jetzt einträgt, erfährt es zuerst." },
 ];
@@ -14,60 +16,56 @@ const faq: QA[] = [
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header dark />
       <main>
-        <section className="hero">
-          <div className="wrap hero__in">
-            <div className="hero__text stack">
-              <span className="pill">Bald in Deutschland · Jetzt vormerken</span>
-              <h1>Gebrauchte Luxusdüfte. Geprüft statt gehofft.</h1>
-              <p className="lead">Der Marktplatz für angebrochene Original-Flakons. Wir prüfen jeden Flakon, bevor er den Besitzer wechselt.</p>
-              <Seal />
-            </div>
-            <div className="hero__side" style={{ display: "flex", justifyContent: "center" }}>
-              <Bottle fill={70} width={150} label="Flakon, zu 70 Prozent gefüllt" />
-            </div>
+        <Hero
+          eyebrow="Bald in Deutschland · Jetzt vormerken"
+          title={<>Ein zweites Leben für <em className="text-lilac">große</em> Düfte.</>}
+          lead="Angebrochene Original-Flakons kaufen und verkaufen. Jeder Flakon wird geprüft, bevor er den Besitzer wechselt."
+          side={<Arch><Bottle fill={70} width={150} tone="dark" label="Flakon, zu 70 Prozent gefüllt" /></Arch>}
+        >
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="light"><Link href="/verkaufen">Flakon verkaufen</Link></Button>
+            <Button asChild variant="ghostLight"><Link href="/kaufen">Geprüft kaufen</Link></Button>
           </div>
-        </section>
+        </Hero>
 
-        <section className="section">
-          <div className="wrap choices">
-            <Link href="/verkaufen" className="choice">
-              <h2>Ich will verkaufen</h2>
-              <p className="muted">Mehr Erlös als beim Ankauf. Du trägst deinen Flakon ein, wir prüfen, du bekommst dein Geld.</p>
-              <span className="btn btn--primary" style={{ alignSelf: "flex-start" }}>Flakon eintragen</span>
-            </Link>
-            <Link href="/kaufen" className="choice">
-              <h2>Ich will geprüft kaufen</h2>
-              <p className="muted">Original-Düfte von Creed bis Xerjoff, angebrochen und deutlich günstiger. Jeder Flakon geprüft.</p>
-              <span className="btn btn--secondary" style={{ alignSelf: "flex-start" }}>Auf die Warteliste</span>
-            </Link>
+        <Section inner="grid gap-6 md:grid-cols-2">
+          <Link href="/verkaufen" className="group flex flex-col gap-4 rounded-2xl border border-line p-8 transition-colors hover:border-plum">
+            <span className="font-mono text-xs text-ink-3">FÜR VERKÄUFER</span>
+            <h2 className="text-[40px] leading-tight">Mehr als 30 % für deinen Flakon.</h2>
+            <p className="text-ink-2">Ankauf-Dienste zahlen oft nur ein Viertel bis ein Drittel. Bei uns kaufen Liebhaber direkt, wir prüfen dazwischen.</p>
+            <span className="mt-auto inline-flex items-center gap-2 font-semibold text-plum">Preis schätzen <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+          </Link>
+          <Link href="/kaufen" className="group flex flex-col gap-4 rounded-2xl border border-line p-8 transition-colors hover:border-plum">
+            <span className="font-mono text-xs text-ink-3">FÜR KÄUFER</span>
+            <h2 className="text-[40px] leading-tight">Luxusdüfte, deutlich günstiger.</h2>
+            <p className="text-ink-2">Creed, Tom Ford, MFK und mehr, angebrochen und geprüft. Kein Rätselraten wie bei Kleinanzeigen.</p>
+            <span className="mt-auto inline-flex items-center gap-2 font-semibold text-plum">Wunschliste anlegen <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+          </Link>
+        </Section>
+
+        <Section className="bg-ground" inner="flex flex-wrap items-center gap-12">
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+            <Seal />
+            <h2 className="text-[clamp(36px,4.5vw,56px)] leading-[1.05]">Geprüft statt gehofft.</h2>
+            <p className="max-w-lg text-lg leading-relaxed text-ink-2">Jeder Flakon bekommt ein Prüfprotokoll. Du siehst genau, was wir geprüft haben, und was nicht.</p>
+            <Link href="/so-pruefen-wir" className="font-semibold text-plum underline-offset-4 hover:underline">So prüfen wir →</Link>
           </div>
-        </section>
+          <ProtocolCard className="flex-[1_1_340px]" />
+        </Section>
 
-        <section className="section section--ground">
-          <div className="wrap"><TrustBar /></div>
-        </section>
+        <Section>
+          <h2 className="mb-12 text-[clamp(36px,4.5vw,56px)]">So funktioniert&apos;s</h2>
+          <Steps items={[
+            { title: "Eintragen", text: "Verkäufer suchen ihren Duft und schätzen den Füllstand." },
+            { title: "Preis erhalten", text: "Wir schlagen einen fairen Preis vor." },
+            { title: "Prüfen", text: "Der Flakon kommt zu uns und wird geprüft." },
+            { title: "Weiter an Käufer", text: "Erst nach bestandener Prüfung fließt das Geld." },
+          ]} />
+        </Section>
 
-        <section className="section">
-          <div className="wrap stack">
-            <h2>So funktioniert&apos;s</h2>
-            <Steps items={[
-              { title: "Eintragen", text: "Verkäufer tragen Marke, Duft und Füllstand ein." },
-              { title: "Preis erhalten", text: "Wir schlagen einen fairen Preis vor." },
-              { title: "Prüfen", text: "Der Flakon kommt zu uns und wird geprüft." },
-              { title: "Weiter an Käufer", text: "Erst nach bestandener Prüfung fließt das Geld." },
-            ]} />
-          </div>
-        </section>
-
-        <section className="section section--ground">
-          <div className="wrap" style={{ maxWidth: 860 }}>
-            <h2 style={{ marginBottom: 16 }}>Häufige Fragen</h2>
-            <Faq items={faq} />
-          </div>
-        </section>
-        <FaqJsonLd items={faq} />
+        <Section className="bg-ground"><Faq items={faq} /></Section>
       </main>
       <Footer />
     </>

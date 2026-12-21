@@ -9,6 +9,6 @@ export const PRICING = {
   minValueEuro: 60,
 };
 
-export const BRANDS = ["Creed", "Tom Ford", "MFK", "Xerjoff", "Le Labo", "Dior", "Andere"];
+export const BRANDS = ["Creed", "Tom Ford", "MFK", "Xerjoff", "Parfums de Marly", "Le Labo", "Byredo", "Dior", "Andere"];
 export const BUDGETS = ["bis 50 €", "50–100 €", "100–200 €", "über 200 €"];
 export const SIZES = ["30 ml", "50 ml", "75 ml", "100 ml", "andere"];

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Footer, Header } from "@/components/Header";
+import { Footer, Header } from "@/components/Layout";
 
 export const metadata: Metadata = { title: "Impressum", robots: { index: false } };
 
@@ -8,9 +8,9 @@ export default function Impressum() {
   return (
     <>
       <Header />
-      <main className="section">
-        <div className="wrap prose">
-          <h1>Impressum</h1>
+      <main className="py-20">
+        <div className="mx-auto max-w-3xl px-6 [&_h1]:text-5xl [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-3xl [&_p]:leading-relaxed [&_p]:text-ink-2">
+          <h1 className="text-5xl">Impressum</h1>
           <h2>Angaben gemäß § 5 DDG</h2>
           <p>[Vor- und Nachname / Firma]<br />[Straße und Hausnummer]<br />[PLZ Ort]</p>
           <h2>Kontakt</h2>

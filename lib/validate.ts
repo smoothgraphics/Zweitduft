@@ -22,7 +22,7 @@ export function cleanAttribution(a: unknown): Attribution {
 }
 
 export type LeadInput =
-  | { kind: "seller"; email: string; consent: boolean; data: { brand: string; scent: string; size: string; year: string; fill: number; box: boolean; boughtInEu: boolean; wishPrice: string } }
+  | { kind: "seller"; email: string; consent: boolean; data: { brand: string; scent: string; size: string; year: string; fill: number; box: boolean; boughtInEu: boolean; newPrice: string; wishPrice: string } }
   | { kind: "buyer"; email: string; consent: boolean; data: { brands: string[]; budget: string } };
 
 export function parseLead(body: Record<string, unknown>): { ok: true; lead: LeadInput } | { ok: false; error: string } {
@@ -41,7 +41,7 @@ export function parseLead(body: Record<string, unknown>): { ok: true; lead: Lead
       ok: true,
       lead: {
         kind: "seller", email, consent,
-        data: { brand, scent, size, year: str(d.year, 4), fill, box: d.box === true, boughtInEu: d.boughtInEu === true, wishPrice: str(d.wishPrice, 10) },
+        data: { brand, scent, size, year: str(d.year, 4), fill, box: d.box === true, boughtInEu: d.boughtInEu === true, newPrice: str(d.newPrice, 6).replace(/\D/g, ""), wishPrice: str(d.wishPrice, 10) },
       },
     };
   }

@@ -14,10 +14,12 @@ const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export function Turnstile({ onToken }: { onToken: (t: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const idRef = useRef<string | null>(null);
+  const cb = useRef(onToken);
+  cb.current = onToken;
 
   const render = () => {
     if (!SITE_KEY || !ref.current || !window.turnstile || idRef.current) return;
-    idRef.current = window.turnstile.render(ref.current, { sitekey: SITE_KEY, appearance: "interaction-only", callback: onToken, language: "de" });
+    idRef.current = window.turnstile.render(ref.current, { sitekey: SITE_KEY, appearance: "interaction-only", language: "de", callback: (t: string) => cb.current(t) });
   };
 
   useEffect(() => {
@@ -26,7 +28,6 @@ export function Turnstile({ onToken }: { onToken: (t: string) => void }) {
       if (idRef.current && window.turnstile) window.turnstile.remove(idRef.current);
       idRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!SITE_KEY) return null;

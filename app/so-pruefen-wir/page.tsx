@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Faq, FaqJsonLd, Seal, type QA } from "@/components/Blocks";
-import { Footer, Header } from "@/components/Header";
+import { Check } from "lucide-react";
+import { ProtocolCard } from "@/components/Brand";
+import { Faq, type QA } from "@/components/Faq";
+import { Footer, Header, Hero, Section } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,9 +15,9 @@ export const metadata: Metadata = {
 
 const steps = [
   { title: "Online-Vorprüfung", text: "Der Verkäufer lädt Pflichtfotos hoch: Flakon von allen Seiten, Boden mit Batch-Code, Sprühkopf und Karton. Wir gleichen den Batch-Code mit dem Hersteller-Muster ab." },
-  { title: "Prüfung in unserem Prüfzentrum", text: "Der Flakon kommt zu uns. Wir prüfen Glas, Gravuren, Etikett, Sprühkopf und Verschluss. Wir vergleichen Farbe und Duftbild mit einem Referenz-Flakon. Wir messen den Füllstand." },
-  { title: "Laboranalyse bei Zweifel", text: "Bei Zweifeln, bei sehr hohem Wert und als Stichprobe geht der Flakon ins Labor. Dort vergleicht ein Gaschromatograph den Inhalt mit einem Original." },
-  { title: "Prüfprotokoll und Siegel", text: "Jeder geprüfte Flakon bekommt ein Prüfprotokoll mit Fotos und das Siegel „Flakon und Duftbild geprüft“. Erst dann geht er an den Käufer." },
+  { title: "Prüfung im Prüfzentrum", text: "Der Flakon kommt zu uns. Wir prüfen Glas, Gravuren, Etikett, Sprühkopf und Verschluss. Wir vergleichen Farbe und Duftbild mit einem Referenz-Flakon und messen den Füllstand." },
+  { title: "Laboranalyse bei Zweifel", text: "Bei Zweifel, bei sehr hohem Wert und als Stichprobe geht der Flakon ins Labor. Dort vergleicht ein Gaschromatograph den Inhalt mit einem Original." },
+  { title: "Protokoll und Siegel", text: "Jeder geprüfte Flakon bekommt ein Prüfprotokoll mit Fotos und das Siegel „Flakon und Duftbild geprüft“. Erst dann geht er an den Käufer." },
 ];
 
 const faq: QA[] = [
@@ -26,52 +29,42 @@ const faq: QA[] = [
 export default function SoPruefenWir() {
   return (
     <>
-      <Header />
+      <Header dark />
       <main>
-        <section className="hero">
-          <div className="wrap hero__in">
-            <div className="hero__text stack">
-              <span className="pill">Offen erklärt</span>
-              <h1>So prüfen wir jeden Flakon.</h1>
-              <p className="lead">Die größte Sorge bei gebrauchtem Parfum ist: Ist der Inhalt echt? Hier steht genau, was wir prüfen und was nicht.</p>
-              <Seal />
-            </div>
-          </div>
-        </section>
+        <Hero eyebrow="Offen erklärt" title={<>So prüfen wir <em className="text-lilac">jeden</em> Flakon.</>} lead="Die größte Sorge bei gebrauchtem Parfum ist: Ist der Inhalt echt? Hier steht genau, was wir prüfen und was nicht." />
 
-        <section className="section">
-          <div className="wrap" style={{ maxWidth: 860 }}>
-            <ol className="timeline">
-              {steps.map((s, i) => (
-                <li key={s.title}>
-                  <span className="steps__n">{i + 1}</span>
-                  <h3 style={{ marginBottom: 6, paddingTop: 8 }}>{s.title}</h3>
-                  <p className="muted" style={{ lineHeight: 1.6 }}>{s.text}</p>
-                </li>
-              ))}
-            </ol>
+        <Section inner="flex flex-wrap items-start gap-14">
+          <ol className="flex min-w-0 flex-[1_1_480px] flex-col">
+            {steps.map((s, i) => (
+              <li key={s.title} className="relative flex gap-5 pb-10 last:pb-0">
+                {i < steps.length - 1 && <span className="absolute top-10 bottom-0 left-[19px] w-0.5 bg-line" aria-hidden />}
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-check text-white"><Check className="size-5" aria-hidden /></span>
+                <div>
+                  <h3 className="text-[28px] leading-tight">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-2">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="flex flex-[1_1_320px] flex-col gap-4 lg:sticky lg:top-24">
+            <ProtocolCard />
+            <p className="text-sm text-ink-3">So sieht ein Prüfprotokoll aus. Beispiel.</p>
           </div>
-        </section>
+        </Section>
 
-        <section className="section section--ground">
-          <div className="wrap trust">
-            <div className="stack-s"><h3>Was wir prüfen</h3><p className="muted">Flakon, Etikett, Batch-Code, Sprühkopf, Duftbild, Farbe und Füllstand.</p></div>
-            <div className="stack-s"><h3>Grenzen der Prüfung</h3><p className="muted">Ohne Labor können wir eine sehr gute Fälschung nicht in jedem Fall erkennen. Darum gibt es die Geld-zurück-Regel.</p></div>
-            <div className="stack-s"><h3>Wer prüft</h3><p className="muted">Geschulte Prüfer mit Referenz-Flakons. Details veröffentlichen wir zum Start.</p></div>
-          </div>
-        </section>
+        <Section className="bg-ground" inner="grid gap-10 md:grid-cols-3">
+          <div><h3 className="text-[28px]">Was wir prüfen</h3><p className="mt-2 text-ink-2">Flakon, Etikett, Batch-Code, Sprühkopf, Duftbild, Farbe und Füllstand.</p></div>
+          <div><h3 className="text-[28px]">Grenzen der Prüfung</h3><p className="mt-2 text-ink-2">Ohne Labor können wir eine sehr gute Fälschung nicht in jedem Fall erkennen. Darum gibt es die Geld-zurück-Regel.</p></div>
+          <div><h3 className="text-[28px]">Wer prüft</h3><p className="mt-2 text-ink-2">Geschulte Prüfer mit Referenz-Flakons. Details veröffentlichen wir zum Start.</p></div>
+        </Section>
 
-        <section className="section">
-          <div className="wrap" style={{ maxWidth: 860 }}>
-            <h2 style={{ marginBottom: 16 }}>Häufige Fragen</h2>
-            <Faq items={faq} />
-            <div className="row" style={{ marginTop: 40 }}>
-              <Link href="/verkaufen" className="btn btn--primary">Flakon verkaufen</Link>
-              <Link href="/kaufen" className="btn btn--secondary">Geprüft kaufen</Link>
-            </div>
+        <Section>
+          <Faq items={faq} />
+          <div className="mx-auto mt-12 flex max-w-3xl flex-wrap gap-3">
+            <Button asChild><Link href="/verkaufen">Flakon verkaufen</Link></Button>
+            <Button asChild variant="secondary"><Link href="/kaufen">Geprüft kaufen</Link></Button>
           </div>
-        </section>
-        <FaqJsonLd items={faq} />
+        </Section>
       </main>
       <Footer />
     </>

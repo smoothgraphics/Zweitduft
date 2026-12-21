@@ -1,14 +1,14 @@
 # Parfum-Marktplatz: Landingpages (Fake-Door-Test)
 
-Next.js-App für den 3-Wochen-Validierungstest. Akquise nur über Anzeigen (Google, Meta, TikTok) und SEO.
+Next.js-App für den 3-Wochen-Validierungstest. Look: Richtung B „Editorial Luxus“ (Nachtpflaume, Newsreader für Titel, Inter für Text, IBM Plex Mono für Prüf-Inhalte). UI: Tailwind CSS 4 + shadcn/ui-Bausteine auf Radix (`components/ui`), Tokens in `app/globals.css`. Akquise nur über Anzeigen (Google, Meta, TikTok) und SEO.
 
 ## Seiten
 
 | Pfad | Ziel | Messpunkt |
 |---|---|---|
 | `/` | Besucher auf Kaufen oder Verkaufen lenken | Klick auf Einstieg |
-| `/verkaufen` | Flakon-Angaben sammeln (3 Schritte) | Formular abgeschickt + bestätigt |
-| `/kaufen` | Käufer-Warteliste (keine Reservierung) | Opt-in bestätigt |
+| `/verkaufen` | Duft-Suche, Füllstand, Sofort-Schätzung, E-Mail (3 Schritte) | Formular abgeschickt + bestätigt |
+| `/kaufen` | Wunschliste mit Marken und Budget (keine Reservierung) | Opt-in bestätigt |
 | `/so-pruefen-wir` | Vertrauen | Weiterklick |
 | `/impressum`, `/datenschutz` | Pflicht | – |
 
@@ -49,3 +49,9 @@ npm run dev
 - Meta-/TikTok-/Google-Pixel: noch nicht eingebaut. Braucht ein Cookie-Banner (Consent). Ohne Pixel
   messen wir Conversions über UTM + `leads`-Tabelle.
 - Zielpreise sind Vorschlag (`lib/site.ts`, `PRICING`).
+
+## Neue shadcn-Bausteine
+
+`npx shadcn@latest add <name>` legt sie in `components/ui` ab (`components.json` ist eingerichtet). Danach Farben auf die Tokens umstellen.
+
+Die Duft-Liste für die Suche liegt in `lib/fragrances.ts`.
