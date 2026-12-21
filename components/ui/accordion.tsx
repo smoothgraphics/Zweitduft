@@ -25,7 +25,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
 
 export function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof A.Content>) {
   return (
-    <A.Content className="overflow-hidden" {...props}>
+    <A.Content forceMount className="overflow-hidden data-[state=closed]:hidden" {...props}>
       <p className={cn("pb-5 text-[15px] leading-relaxed text-ink-2", className)}>{children}</p>
     </A.Content>
   );

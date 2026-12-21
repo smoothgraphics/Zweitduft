@@ -22,6 +22,7 @@ export async function GET(req: Request) {
     attrs.DUFT = String(lead.data.scent ?? "");
   } else {
     attrs.BUDGET = String(lead.data.budget ?? "");
+    if (lead.data.scent) attrs.DUFT = String(lead.data.scent);
   }
   await addToBrevo(lead.email, lead.kind, attrs);
 

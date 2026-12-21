@@ -10,6 +10,7 @@ Next.js-App für den 3-Wochen-Validierungstest. Look: Richtung B „Editorial Lu
 | `/verkaufen` | Duft-Suche, Füllstand, Sofort-Schätzung, E-Mail (3 Schritte) | Formular abgeschickt + bestätigt |
 | `/kaufen` | Wunschliste mit Marken und Budget (keine Reservierung) | Opt-in bestätigt |
 | `/so-pruefen-wir` | Vertrauen | Weiterklick |
+| `/duft`, `/duft/[slug]` | SEO: 15 Duft-Seiten mit Preis je Füllstand, Duftnoten, Batch-Code | Klick auf „Diesen Duft verkaufen“, Wunschliste je Duft |
 | `/impressum`, `/datenschutz` | Pflicht | – |
 
 Anzeigen zeigen direkt auf `/verkaufen` oder `/kaufen`, immer mit UTM-Parametern
@@ -55,3 +56,12 @@ npm run dev
 `npx shadcn@latest add <name>` legt sie in `components/ui` ab (`components.json` ist eingerichtet). Danach Farben auf die Tokens umstellen.
 
 Die Duft-Liste für die Suche liegt in `lib/fragrances.ts`.
+
+## Neue Duft-Seite anlegen
+
+1. Duft mit Richtpreis in `lib/fragrances.ts` eintragen (`ref`, weitere Größen in `more`).
+2. Texte in `lib/scents.ts` (`RAW`) ergänzen. Für eine neue Marke auch `BATCH` ergänzen.
+
+Seite, Übersicht und Sitemap entstehen beim Build. Die Preistabelle rechnet mit `PRICING` in `lib/site.ts`.
+Neupreise stehen zusätzlich im Text (`lead`, `faq`): bei einer Preisänderung beides anpassen.
+Die Seiten haben bewusst kein `Product`-Markup, solange es keine echten Angebote gibt.

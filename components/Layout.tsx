@@ -10,6 +10,7 @@ export function Header({ cta, dark }: { cta?: { href: string; label: string }; d
         <nav aria-label="Hauptnavigation" className="flex items-center gap-6 text-[15px]">
           <Link href="/verkaufen" className="hidden hover:underline sm:inline">Verkaufen</Link>
           <Link href="/kaufen" className="hidden hover:underline sm:inline">Kaufen</Link>
+          <Link href="/duft" className="hidden hover:underline sm:inline">Düfte</Link>
           <Link href="/so-pruefen-wir" className="hidden hover:underline md:inline">So prüfen wir</Link>
           {cta && (
             <Link href={cta.href} className={cn("inline-flex min-h-11 items-center rounded-full px-5 font-semibold", dark ? "bg-white text-night" : "bg-plum text-white hover:bg-plum-dark")}>
@@ -30,6 +31,7 @@ export function Footer() {
         <nav aria-label="Fußzeile" className="flex flex-wrap gap-6">
           <Link href="/verkaufen">Verkaufen</Link>
           <Link href="/kaufen">Kaufen</Link>
+          <Link href="/duft">Düfte</Link>
           <Link href="/so-pruefen-wir">So prüfen wir</Link>
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>

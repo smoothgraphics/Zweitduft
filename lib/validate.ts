@@ -23,7 +23,7 @@ export function cleanAttribution(a: unknown): Attribution {
 
 export type LeadInput =
   | { kind: "seller"; email: string; consent: boolean; data: { brand: string; scent: string; size: string; year: string; fill: number; box: boolean; boughtInEu: boolean; newPrice: string; wishPrice: string } }
-  | { kind: "buyer"; email: string; consent: boolean; data: { brands: string[]; budget: string } };
+  | { kind: "buyer"; email: string; consent: boolean; data: { brands: string[]; budget: string; scent: string } };
 
 export function parseLead(body: Record<string, unknown>): { ok: true; lead: LeadInput } | { ok: false; error: string } {
   const email = str(body.email, 200).toLowerCase();
@@ -48,7 +48,7 @@ export function parseLead(body: Record<string, unknown>): { ok: true; lead: Lead
   if (body.kind === "buyer") {
     const brands = Array.isArray(d.brands) ? d.brands.map((b) => str(b)).filter((b) => BRANDS.includes(b)) : [];
     const budget = BUDGETS.includes(str(d.budget)) ? str(d.budget) : "";
-    return { ok: true, lead: { kind: "buyer", email, consent, data: { brands, budget } } };
+    return { ok: true, lead: { kind: "buyer", email, consent, data: { brands, budget, scent: str(d.scent, 200) } } };
   }
   return { ok: false, error: "Unbekannter Eintrag." };
 }
