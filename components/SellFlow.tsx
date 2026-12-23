@@ -1,26 +1,17 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bottle } from "@/components/Brand";
 import { ScentSearch } from "@/components/ScentSearch";
-import { Turnstile } from "@/components/Turnstile";
+import { Turnstile, TURNSTILE_ON, TURNSTILE_WAIT } from "@/components/Turnstile";
 import { Button } from "@/components/ui/button";
 import { Check, Input, Label, Select } from "@/components/ui/field";
 import { Slider } from "@/components/ui/slider";
 import { ToggleChip, ToggleGroup } from "@/components/ui/toggle-group";
-import { refPrice, type Fragrance } from "@/lib/fragrances";
-import { PRICING, SIZES } from "@/lib/site";
+import { findBySlug, type Fragrance } from "@/lib/fragrances";
+import { MAX_PRICE_EURO, payout, PRICING, SIZES } from "@/lib/site";
 import { submitLead, track } from "@/lib/track";
 import { cn } from "@/lib/utils";
-
-const round5 = (n: number) => Math.round(n / 5) * 5;
-
-export function estimate(newPrice: number, fill: number) {
-  if (!newPrice || newPrice < 10) return null;
-  const part = (newPrice * fill) / 100;
-  const share = PRICING.sellerSharePercent / 100;
-  return { low: round5(part * (share - 0.05)), high: round5(part * (share + 0.05)), ankauf: round5(part * 0.3) };
-}
 
 export function SellFlow() {
   const [step, setStep] = useState(1);
@@ -28,17 +19,28 @@ export function SellFlow() {
   const [brand, setBrand] = useState("");
   const [size, setSize] = useState("100 ml");
   const [fill, setFill] = useState(75);
-  const [typedPrice, setTypedPrice] = useState<string | null>(null);
+  const [wish, setWish] = useState("");
   const [box, setBox] = useState(false);
   const [eu, setEu] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const started = useRef(false);
+
+  // Duft-Seiten verlinken mit ?duft=creed-aventus&ml=100: Duft und Größe sind dann schon gewählt.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const f = findBySlug(p.get("duft") ?? "");
+    if (!f) return;
+    setScent(f);
+    const s = `${p.get("ml")} ml`;
+    if (SIZES.includes(s)) setSize(s);
+  }, []);
 
   const touch = () => {
     if (!started.current) {
@@ -46,16 +48,15 @@ export function SellFlow() {
       track("form_start");
     }
   };
-  // Richtpreis aus der Liste, bis der Verkäufer selbst einen Preis eintippt.
-  const guide = refPrice(scent, size);
-  const newPrice = typedPrice ?? (guide ? String(guide) : "");
-  const est = useMemo(() => estimate(Number(newPrice), fill), [newPrice, fill]);
+  const price = Number(wish);
+  const priceOk = price >= 1 && price <= MAX_PRICE_EURO;
   const brandName = scent?.brand || brand.trim();
 
   const next = () => {
     setError("");
     if (step === 1 && (!scent?.name || !brandName)) return setError("Bitte wähle deinen Duft und gib die Marke an.");
     if (step === 2 && !eu) return setError("Wir nehmen nur Flakons an, die im Handel in der EU gekauft wurden.");
+    if (step === 2 && !priceOk) return setError(`Bitte gib einen Wunschpreis zwischen 1 und ${MAX_PRICE_EURO} € an.`);
     track(step === 1 ? "form_step_2" : "form_step_3");
     setStep(step + 1);
     document.getElementById("formular")?.scrollIntoView({ block: "start" });
@@ -64,15 +65,21 @@ export function SellFlow() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step < 3) return next();
+    if (TURNSTILE_ON && !token) return setError(TURNSTILE_WAIT);
     setError("");
     setBusy(true);
     const r = await submitLead({
       kind: "seller", email, consent, website, turnstile: token,
-      data: { brand: brandName, scent: scent?.name ?? "", size, fill, box, boughtInEu: eu, newPrice, wishPrice: "" },
+      data: { brand: brandName, scent: scent?.name ?? "", size, fill, box, boughtInEu: eu, wishPrice: price },
     });
     setBusy(false);
     if (r.ok) setDone(true);
-    else setError(r.error);
+    else {
+      setError(r.error);
+      // Ein Turnstile-Token gilt nur einmal: für den nächsten Versuch neu prüfen.
+      setToken("");
+      setAttempt((n) => n + 1);
+    }
   };
 
   if (done) {
@@ -95,7 +102,7 @@ export function SellFlow() {
             <div className="flex flex-col gap-5" onFocusCapture={touch}>
               <div className="flex flex-col gap-1.5">
                 <span className="text-[15px] font-semibold">Welcher Duft?</span>
-                <ScentSearch value={scent} onChange={(f) => { setScent(f); setTypedPrice(null); }} />
+                <ScentSearch value={scent} onChange={setScent} />
               </div>
               {scent && !scent.brand && <Label>Marke<Input value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="z. B. Creed" /></Label>}
               <Label>Größe<Select value={size} onChange={(e) => setSize(e.target.value)}>{SIZES.map((s) => <option key={s}>{s}</option>)}</Select></Label>
@@ -116,9 +123,10 @@ export function SellFlow() {
                 </div>
               </div>
               <Label>
-                Was hat der Flakon neu gekostet? (ca. €)
-                <Input value={newPrice} onChange={(e) => setTypedPrice(e.target.value.replace(/\D/g, "").slice(0, 5))} inputMode="numeric" placeholder="z. B. 280" />
-                {guide && typedPrice === null && <span className="text-[13px] font-normal text-ink-3">Richtpreis im Handel für {size}. Du kannst den Wert ändern.</span>}
+                Dein Wunschpreis (€)
+                <Input value={wish} onChange={(e) => { setError(""); setWish(e.target.value.replace(/\D/g, "").slice(0, 4)); }} inputMode="numeric" placeholder="z. B. 120" />
+                <span className="text-[13px] font-normal text-ink-3">Du legst den Preis fest und kannst ihn später ändern.</span>
+                {priceOk && <span className="text-[13px] font-normal text-ink-2 lg:hidden">Beim Verkauf bekommst du {payout(price)} € ({PRICING.commissionPercent} % Provision sind abgezogen).</span>}
               </Label>
               <div className="flex flex-col gap-3">
                 <Check checked={box} onChange={(e) => setBox(e.target.checked)}>Originalkarton vorhanden</Check>
@@ -131,9 +139,9 @@ export function SellFlow() {
             <div className="flex flex-col gap-4">
               <Label>E-Mail<Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@beispiel.de" autoComplete="email" /></Label>
               <label className="absolute -left-[9999px]" aria-hidden>Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
-              <p className="text-sm leading-relaxed text-ink-2">Du bekommst eine E-Mail zur Bestätigung. Danach senden wir dir eine kurze Umfrage und zum Start einen Preisvorschlag. Mehr in der <Link href="/datenschutz" className="text-plum underline">Datenschutzerklärung</Link>.</p>
+              <p className="text-sm leading-relaxed text-ink-2">Mit dem Absenden willigst du ein, dass wir dir per E-Mail eine kurze Umfrage und Hinweise zum Start schicken. Du bestätigst das über einen Link in der ersten E-Mail. Abmelden kannst du dich jederzeit. Mehr in der <Link href="/datenschutz" className="text-plum underline">Datenschutzerklärung</Link>.</p>
               <Check checked={consent} onChange={(e) => setConsent(e.target.checked)} className="text-[13px] text-ink-2">Ich möchte zusätzlich Neuigkeiten per E-Mail. Freiwillig, Abmeldung jederzeit.</Check>
-              <Turnstile onToken={setToken} />
+              <Turnstile key={attempt} onToken={setToken} />
             </div>
           )}
 
@@ -146,17 +154,17 @@ export function SellFlow() {
         </form>
 
         <aside className="hidden flex-[1_1_300px] flex-col gap-4 rounded-2xl bg-night p-7 text-white lg:sticky lg:top-24 lg:flex" aria-live="polite">
-          <span className="text-xs font-semibold tracking-[0.14em] text-lilac uppercase">Deine Schätzung</span>
+          <span className="text-xs font-semibold tracking-[0.14em] text-lilac uppercase">Du bekommst</span>
           <p className="text-sm text-[#E5D6F2]">{scent ? `${scent.name}${brandName ? ` · ${brandName}` : ""} · ${size} · ${fill} %` : "Wähle zuerst deinen Duft."}</p>
-          <p className="font-serif text-[52px] leading-none">{est ? `${est.low} – ${est.high} €` : "– €"}</p>
+          <p className="font-serif text-[52px] leading-none">{priceOk ? `${payout(price)} €` : "– €"}</p>
           <div className="h-2 rounded-full bg-white/15"><div className="h-full rounded-full bg-lilac transition-all" style={{ width: `${fill}%` }} /></div>
           <p className="text-[13px] leading-relaxed text-[#E5D6F2]">
-            {est ? `Unverbindlich. Ankauf-Dienste zahlen dafür ca. ${est.ankauf} €.` : (scent ? "Für diesen Duft haben wir noch keinen Richtpreis. Gib in Schritt 2 den Neupreis an." : "Die Schätzung erscheint, sobald du einen Duft wählst.")}
+            {priceOk ? `Dein Wunschpreis ist ${price} €. Beim Verkauf ziehen wir ${PRICING.commissionPercent} % Provision ab.` : "Du legst den Preis fest. Gib ihn in Schritt 2 ein."}
           </p>
         </aside>
       </div>
 
-      <MobileBar label={est ? `${est.low} – ${est.high} €` : "Kostenlos eintragen"} sub={est ? "deine Schätzung" : "unverbindlich"} />
+      <MobileBar label={priceOk ? `${payout(price)} €` : "Kostenlos eintragen"} sub={priceOk ? "bekommst du beim Verkauf" : "unverbindlich"} />
     </>
   );
 }

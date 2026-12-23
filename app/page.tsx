@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { PRICING } from "@/lib/site";
 
 const faq: QA[] = [
-  { q: "Was ist das hier?", a: "Ein Marktplatz für angebrochene Original-Flakons. Verkäufer tragen ihren Flakon ein, wir prüfen ihn, Käufer bekommen einen geprüften Duft zum fairen Preis." },
+  { q: "Was ist das hier?", a: "Ein Marktplatz für angebrochene Original-Flakons. Verkäufer tragen ihren Flakon ein, wir prüfen ihn, Käufer bekommen einen geprüften Duft. Den Preis legt der Verkäufer fest." },
   { q: "Wie prüft ihr die Echtheit?", a: "Wir prüfen Flakon, Etikett, Batch-Code, Sprühkopf und Duftbild. Bei Zweifel geht der Flakon ins Labor. Details stehen auf der Seite „So prüfen wir“." },
   { q: "Was kostet es?", a: `Eintragen ist kostenlos. Verkäufer zahlen ${PRICING.commissionPercent} % Provision beim Verkauf. Käufer zahlen ${PRICING.checkFeeEuro} € Prüfgebühr pro Flakon.` },
   { q: "Wann startet ihr?", a: "Bald. Wer sich jetzt einträgt, erfährt es zuerst." },
@@ -33,14 +33,14 @@ export default function Home() {
         <Section inner="grid gap-6 md:grid-cols-2">
           <Link href="/verkaufen" className="group flex flex-col gap-4 rounded-2xl border border-line p-8 transition-colors hover:border-plum">
             <div className="flex items-center justify-between"><IconTile icon={HandCoins} /><span className="font-mono text-xs text-ink-3">FÜR VERKÄUFER</span></div>
-            <h2 className="text-[40px] leading-tight">Mehr als 30 % für deinen Flakon.</h2>
-            <p className="text-ink-2">Ankauf-Dienste zahlen oft nur ein Viertel bis ein Drittel. Bei uns kaufen Liebhaber direkt, wir prüfen dazwischen.</p>
-            <span className="mt-auto inline-flex items-center gap-2 font-semibold text-plum">Preis schätzen <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+            <h2 className="text-[40px] leading-tight">Dein Flakon, dein Preis.</h2>
+            <p className="text-ink-2">Du legst fest, was dein Flakon kosten soll. Liebhaber kaufen direkt, wir prüfen dazwischen.</p>
+            <span className="mt-auto inline-flex items-center gap-2 font-semibold text-plum">Flakon eintragen <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
           </Link>
           <Link href="/kaufen" className="group flex flex-col gap-4 rounded-2xl border border-line p-8 transition-colors hover:border-plum">
             <div className="flex items-center justify-between"><IconTile icon={ShieldCheck} tone="check" /><span className="font-mono text-xs text-ink-3">FÜR KÄUFER</span></div>
-            <h2 className="text-[40px] leading-tight">Luxusdüfte, deutlich günstiger.</h2>
-            <p className="text-ink-2">Creed, Tom Ford, MFK und mehr, angebrochen und geprüft. Kein Rätselraten wie bei Kleinanzeigen.</p>
+            <h2 className="text-[40px] leading-tight">Luxusdüfte aus zweiter Hand.</h2>
+            <p className="text-ink-2">Creed, Tom Ford, MFK und mehr, angebrochen und geprüft. Mit Prüfprotokoll statt Rätselraten.</p>
             <span className="mt-auto inline-flex items-center gap-2 font-semibold text-plum">Wunschliste anlegen <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
           </Link>
         </Section>
@@ -58,8 +58,8 @@ export default function Home() {
         <Section>
           <h2 className="mb-12 text-[clamp(36px,4.5vw,56px)]">So funktioniert&apos;s</h2>
           <Steps items={[
-            { icon: Search, title: "Eintragen", text: "Verkäufer suchen ihren Duft und schätzen den Füllstand." },
-            { icon: Tag, title: "Preis erhalten", text: "Wir schlagen einen fairen Preis vor." },
+            { icon: Search, title: "Eintragen", text: "Verkäufer wählen ihren Duft und geben den Füllstand an." },
+            { icon: Tag, title: "Preis festlegen", text: "Der Verkäufer bestimmt den Preis selbst." },
             { icon: ScanSearch, title: "Prüfen", text: "Der Flakon kommt zu uns und wird geprüft." },
             { icon: PackageCheck, title: "Weiter an Käufer", text: "Erst nach bestandener Prüfung fließt das Geld." },
           ]} />

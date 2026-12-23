@@ -1,4 +1,4 @@
-import { BRANDS, BUDGETS, SIZES } from "./site";
+import { BRANDS, BUDGETS, MAX_PRICE_EURO, SIZES } from "./site";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -22,8 +22,8 @@ export function cleanAttribution(a: unknown): Attribution {
 }
 
 export type LeadInput =
-  | { kind: "seller"; email: string; consent: boolean; data: { brand: string; scent: string; size: string; year: string; fill: number; box: boolean; boughtInEu: boolean; newPrice: string; wishPrice: string } }
-  | { kind: "buyer"; email: string; consent: boolean; data: { brands: string[]; budget: string } };
+  | { kind: "seller"; email: string; consent: boolean; data: { brand: string; scent: string; size: string; fill: number; box: boolean; boughtInEu: true; wishPrice: number } }
+  | { kind: "buyer"; email: string; consent: boolean; data: { brands: string[]; budget: string; scent: string } };
 
 export function parseLead(body: Record<string, unknown>): { ok: true; lead: LeadInput } | { ok: false; error: string } {
   const email = str(body.email, 200).toLowerCase();
@@ -35,20 +35,23 @@ export function parseLead(body: Record<string, unknown>): { ok: true; lead: Lead
     const brand = str(d.brand, 80);
     const scent = str(d.scent, 120);
     if (!brand || !scent) return { ok: false, error: "Bitte gib Marke und Duft an." };
+    if (d.boughtInEu !== true) return { ok: false, error: "Wir nehmen nur Flakons an, die im Handel in der EU gekauft wurden." };
+    const wishPrice = Math.round(Number(d.wishPrice) || 0);
+    if (wishPrice < 1 || wishPrice > MAX_PRICE_EURO) return { ok: false, error: `Bitte gib einen Wunschpreis zwischen 1 und ${MAX_PRICE_EURO} € an.` };
     const fill = Math.min(100, Math.max(10, Math.round(Number(d.fill) || 0)));
     const size = SIZES.includes(str(d.size)) ? str(d.size) : "andere";
     return {
       ok: true,
       lead: {
         kind: "seller", email, consent,
-        data: { brand, scent, size, year: str(d.year, 4), fill, box: d.box === true, boughtInEu: d.boughtInEu === true, newPrice: str(d.newPrice, 6).replace(/\D/g, ""), wishPrice: str(d.wishPrice, 10) },
+        data: { brand, scent, size, fill, box: d.box === true, boughtInEu: true, wishPrice },
       },
     };
   }
   if (body.kind === "buyer") {
     const brands = Array.isArray(d.brands) ? d.brands.map((b) => str(b)).filter((b) => BRANDS.includes(b)) : [];
     const budget = BUDGETS.includes(str(d.budget)) ? str(d.budget) : "";
-    return { ok: true, lead: { kind: "buyer", email, consent, data: { brands, budget } } };
+    return { ok: true, lead: { kind: "buyer", email, consent, data: { brands, budget, scent: str(d.scent, 200) } } };
   }
   return { ok: false, error: "Unbekannter Eintrag." };
 }

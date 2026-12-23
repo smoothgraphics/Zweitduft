@@ -5,7 +5,7 @@ import { hasDb, sql } from "@/lib/db";
 const ALLOWED = new Set(["page_view", "form_start", "form_step_2", "form_step_3", "cta_click"]);
 const s = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : null);
 
-/** Cookielose Trichter-Messung. Die Session-ID lebt nur im sessionStorage und wird gehasht gespeichert. */
+/** Cookielose Trichter-Messung. Die Session-ID lebt nur im Arbeitsspeicher des Browsers und wird gehasht gespeichert. */
 export async function POST(req: Request) {
   if (!hasDb()) return new NextResponse(null, { status: 204 });
   let b: Record<string, unknown>;
