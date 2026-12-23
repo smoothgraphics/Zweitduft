@@ -8,6 +8,8 @@ declare global {
   }
 }
 
+export const TURNSTILE_ON = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+export const TURNSTILE_WAIT = "Die Spam-Prüfung läuft noch. Bitte versuche es in ein paar Sekunden noch einmal.";
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 /** Unsichtbare Spam-Prüfung. Ohne Site-Key (lokal) rendert die Komponente nichts. */
@@ -19,7 +21,7 @@ export function Turnstile({ onToken }: { onToken: (t: string) => void }) {
 
   const render = () => {
     if (!SITE_KEY || !ref.current || !window.turnstile || idRef.current) return;
-    idRef.current = window.turnstile.render(ref.current, { sitekey: SITE_KEY, appearance: "interaction-only", language: "de", callback: (t: string) => cb.current(t) });
+    idRef.current = window.turnstile.render(ref.current, { sitekey: SITE_KEY, appearance: "interaction-only", language: "de", callback: (t: string) => cb.current(t), "expired-callback": () => cb.current("") });
   };
 
   useEffect(() => {

@@ -20,6 +20,7 @@ export async function GET(req: Request) {
   if (lead.kind === "seller") {
     attrs.MARKE = String(lead.data.brand ?? "");
     attrs.DUFT = String(lead.data.scent ?? "");
+    attrs.WUNSCHPREIS = Number(lead.data.wishPrice ?? 0);
   } else {
     attrs.BUDGET = String(lead.data.budget ?? "");
     if (lead.data.scent) attrs.DUFT = String(lead.data.scent);

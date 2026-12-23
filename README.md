@@ -7,7 +7,7 @@ Next.js-App für den 3-Wochen-Validierungstest. Look: Richtung B „Editorial Lu
 | Pfad | Ziel | Messpunkt |
 |---|---|---|
 | `/` | Besucher auf Kaufen oder Verkaufen lenken | Klick auf Einstieg |
-| `/verkaufen` | Duft-Suche, Füllstand, Sofort-Schätzung, E-Mail (3 Schritte) | Formular abgeschickt + bestätigt |
+| `/verkaufen` | Duft-Suche, Füllstand, Wunschpreis, E-Mail (3 Schritte) | Formular abgeschickt + bestätigt |
 | `/kaufen` | Wunschliste mit Marken und Budget (keine Reservierung) | Opt-in bestätigt |
 | `/so-pruefen-wir` | Vertrauen | Weiterklick |
 | `/duft`, `/duft/[slug]` | SEO: 15 Duft-Seiten mit Preis je Füllstand, Duftnoten, Batch-Code | Klick auf „Diesen Duft verkaufen“, Wunschliste je Duft |
@@ -34,22 +34,29 @@ cp .env.example .env.local   # Werte eintragen; ohne Werte läuft alles, Mails l
 npm run dev
 ```
 
+## Preise
+
+Der Verkäufer legt seinen Preis selbst fest, wir geben keinen vor. Wir verdienen an Provision (Verkäufer) und
+Prüfgebühr (Käufer). Beide Werte stehen in `PRICING` (`lib/site.ts`).
+
 ## Live schalten (Vercel)
 
-1. Repo in Vercel importieren.
-2. Neon über Vercel Marketplace verbinden (setzt `DATABASE_URL`), dann `db/schema.sql` einmal ausführen.
-3. Resend: Domain verifizieren, `RESEND_API_KEY` und `MAIL_FROM` setzen.
-4. Cloudflare Turnstile: Site anlegen, beide Keys setzen.
-5. Brevo: zwei Listen anlegen, IDs + API-Key setzen, Umfrage-Automation bauen.
-6. `NEXT_PUBLIC_SITE_NAME` und `NEXT_PUBLIC_SITE_URL` setzen, Domain verbinden.
+1. Betreiberdaten in `LEGAL` (`lib/site.ts`) eintragen. Impressum, Datenschutz und E-Mails lesen sie von dort.
+2. Repo in Vercel importieren. Der Hobby-Tarif ist nur für private, nicht kommerzielle Projekte.
+3. Neon über den Vercel Marketplace verbinden, Region **Frankfurt** (steht so in der Datenschutzerklärung). Das setzt `DATABASE_URL`. Dann `db/schema.sql` einmal ausführen.
+4. Resend: Domain verifizieren, `RESEND_API_KEY` und `MAIL_FROM` setzen.
+5. Cloudflare Turnstile: Site anlegen, beide Keys setzen.
+6. Brevo: zwei Listen und die Kontakt-Attribute `LEAD_TYP`, `QUELLE`, `NEWSLETTER`, `MARKE`, `DUFT`, `WUNSCHPREIS`, `BUDGET` anlegen, IDs + API-Key setzen, Umfrage-Automation bauen.
+7. `EVENT_SALT` und `CRON_SECRET` mit zufälligen Werten setzen.
+8. `NEXT_PUBLIC_SITE_URL` setzen, Domain verbinden, neu deployen.
+9. Beide Formulare einmal mit einer echten E-Mail-Adresse testen.
 
-## Offen vor dem Livegang
+Auf der echten Website lehnen die Formulare Einträge ab, solange Datenbank oder Resend fehlen. So geht kein Eintrag still verloren.
 
-- Name bestätigen (Vorschlag: Zweitduft), dann `NEXT_PUBLIC_SITE_NAME` setzen.
-- Impressum und Datenschutz mit echten Angaben füllen und prüfen lassen.
-- Meta-/TikTok-/Google-Pixel: noch nicht eingebaut. Braucht ein Cookie-Banner (Consent). Ohne Pixel
-  messen wir Conversions über UTM + `leads`-Tabelle.
-- Zielpreise sind Vorschlag (`lib/site.ts`, `PRICING`).
+## Datenschutz im Code
+
+- Die Messung legt nichts auf dem Gerät ab (kein Cookie, kein sessionStorage). Ein Pixel von Meta, TikTok oder Google braucht ein Cookie-Banner.
+- `/api/cleanup` läuft täglich (`vercel.json`) und löscht nach den Fristen in `app/datenschutz/page.tsx`: unbestätigt 30 Tage, bestätigt 24 Monate, Messdaten 12 Monate.
 
 ## Neue shadcn-Bausteine
 

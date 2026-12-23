@@ -21,6 +21,7 @@ const examples = [
 
 const faq: QA[] = [
   { q: "Ist das wirklich Original?", a: "Wir prüfen Flakon, Etikett, Batch-Code, Sprühkopf und Duftbild. Bei Zweifel geht der Flakon ins Labor. Eine Laboranalyse jedes Flakons machen wir nicht." },
+  { q: "Wer legt den Preis fest?", a: "Der Verkäufer. Du siehst den Preis und die Prüfgebühr, bevor du kaufst." },
   { q: "Was kostet die Prüfung?", a: `${PRICING.checkFeeEuro} € pro Flakon, zahlt der Käufer. Wenn etwas nicht stimmt, bekommst du alles zurück.` },
   { q: "Kostet die Wunschliste etwas?", a: "Nein. Sie ist kostenlos und unverbindlich." },
   { q: "Wann startet ihr?", a: "Bald. Auf der Liste erfährst du es zuerst." },
