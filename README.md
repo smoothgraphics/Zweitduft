@@ -10,7 +10,8 @@ Next.js-App für den 3-Wochen-Validierungstest. Look: Richtung B „Editorial Lu
 | `/verkaufen` | Duft-Suche, Füllstand, Sofort-Schätzung, E-Mail (3 Schritte) | Formular abgeschickt + bestätigt |
 | `/kaufen` | Wunschliste mit Marken und Budget (keine Reservierung) | Opt-in bestätigt |
 | `/so-pruefen-wir` | Vertrauen | Weiterklick |
-| `/duft`, `/duft/[slug]` | SEO: 15 Duft-Seiten mit Preis je Füllstand, Duftnoten, Batch-Code | Klick auf „Diesen Duft verkaufen“, Wunschliste je Duft |
+| `/duft`, `/duft/[slug]` | SEO: 16 Duft-Seiten mit anteiligem Neupreis je Füllstand, Duftnoten, Batch-Code | Klick auf „Diesen Duft verkaufen“, Wunschliste je Duft |
+| `/ratgeber`, `/ratgeber/[slug]` | SEO und KI-Antworten: 4 Ratgeber mit Kurzantwort und Quellen | Klick auf „Flakon eintragen“ |
 | `/impressum`, `/datenschutz` | Pflicht | – |
 
 Anzeigen zeigen direkt auf `/verkaufen` oder `/kaufen`, immer mit UTM-Parametern
@@ -62,6 +63,20 @@ Die Duft-Liste für die Suche liegt in `lib/fragrances.ts`.
 1. Duft mit Richtpreis in `lib/fragrances.ts` eintragen (`ref`, weitere Größen in `more`).
 2. Texte in `lib/scents.ts` (`RAW`) ergänzen. Für eine neue Marke auch `BATCH` ergänzen.
 
-Seite, Übersicht und Sitemap entstehen beim Build. Die Preistabelle rechnet mit `PRICING` in `lib/site.ts`.
+Seite, Übersicht und Sitemap entstehen beim Build. Die Preistabelle zeigt nur den anteiligen Neupreis.
+Den Verkaufspreis bestimmt der Verkäufer. Provision und Prüfgebühr kommen aus `PRICING` in `lib/site.ts`.
 Neupreise stehen zusätzlich im Text (`lead`, `faq`): bei einer Preisänderung beides anpassen.
 Die Seiten haben bewusst kein `Product`-Markup, solange es keine echten Angebote gibt.
+
+## Neuen Ratgeber anlegen
+
+Eintrag in `lib/guides.ts` ergänzen. Seite, Übersicht und Sitemap entstehen beim Build.
+`short` beantwortet die Frage in 2 bis 4 Sätzen, denn Suchmaschinen und KI-Dienste zitieren solche Absätze.
+Jede Aussage über Regeln anderer Anbieter braucht eine Quelle. Bei Änderungen das Datum aktualisieren.
+
+## Nach dem Livegang: Google und KI-Dienste
+
+1. Domain in der Google Search Console anmelden und `/sitemap.xml` einreichen.
+2. In der Search Console prüfen, ob die Seite für generative KI-Funktionen der Suche freigegeben ist.
+3. Domain in den Bing Webmaster Tools anmelden und die Sitemap einreichen.
+4. Prüfen, ob die Firewall des Hostings `OAI-SearchBot`, `PerplexityBot` und `Claude-SearchBot` durchlässt. `robots.txt` erlaubt sie.

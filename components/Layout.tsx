@@ -32,6 +32,7 @@ export function Footer() {
           <Link href="/verkaufen">Verkaufen</Link>
           <Link href="/kaufen">Kaufen</Link>
           <Link href="/duft">Düfte</Link>
+          <Link href="/ratgeber">Ratgeber</Link>
           <Link href="/so-pruefen-wir">So prüfen wir</Link>
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>

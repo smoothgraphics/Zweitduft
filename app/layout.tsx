@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
 import { PageView } from "@/components/PageView";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -22,6 +23,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <body>
         <PageView />
+        <JsonLd
+          data={{
+            "@graph": [
+              { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, areaServed: "DE", description: "Marktplatz für angebrochene Original-Parfums in Deutschland. Jeder Flakon wird nach dem Verkauf geprüft, bevor er an den Käufer geht." },
+              { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "de", publisher: { "@id": `${SITE_URL}/#organization` } },
+            ],
+          }}
+        />
         {children}
       </body>
     </html>
