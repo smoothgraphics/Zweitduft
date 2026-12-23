@@ -9,11 +9,9 @@ import { ScentLink } from "@/components/ScentLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Waitlist } from "@/components/Waitlist";
-import { buyerPrice, estimate } from "@/lib/estimate";
 import { refPriceFor } from "@/lib/fragrances";
 import { BATCH, SCENTS, scentBySlug, type Scent } from "@/lib/scents";
 import { PRICING, SITE_NAME } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,8 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = scentBySlug((await params).slug);
   if (!s) return {};
   const price = refPriceFor(s.fragrance, s.ml)!;
-  const title = `${label(s)} gebraucht: Preis und Verkaufswert`;
-  const description = `Was kostet ${label(s)} gebraucht? Richtwerte je Füllstand für ${s.ml} ml (Neupreis ca. ${price.eur} €), Duftnoten und Hinweise zum Batch-Code.`;
+  const title = `${label(s)} gebraucht kaufen und verkaufen`;
+  const description = `${label(s)} gebraucht: anteiliger Neupreis je Füllstand (${s.ml} ml neu ca. ${price.eur} €), Duftnoten und Hinweise zum Batch-Code.`;
   return { title, description, alternates: { canonical: `/duft/${s.slug}` }, openGraph: { title, description, url: `/duft/${s.slug}` } };
 }
 
@@ -41,22 +39,19 @@ export default async function DuftSeite({ params }: Props) {
 
   const { brand, name } = s.fragrance;
   const price = refPriceFor(s.fragrance, s.ml)!;
-  const rows = FILLS.map((fill) => ({ fill, part: Math.round((price.eur * fill) / 100), buy: buyerPrice(price.eur, fill), sell: estimate(price.eur, fill)! }));
+  const rows = FILLS.map((fill) => ({ fill, ml: Math.round((s.ml * fill) / 100), part: Math.round((price.eur * fill) / 100) }));
   const example = rows.find((r) => r.fill === 75)!;
-  const lowest = rows.filter((r) => r.buy.ok).at(-1);
   const batch = BATCH[brand];
   const sellHref = `/verkaufen?duft=${s.slug}&ml=${s.ml}`;
 
   const faq: QA[] = [
     {
       q: `Was kostet ${label(s)} gebraucht?`,
-      a: example.buy.ok
-        ? `Ein Flakon mit ${s.ml} ml und 75 % Füllstand kostet als Richtwert ca. ${example.buy.price} € plus ${PRICING.checkFeeEuro} € Prüfgebühr. Der Neupreis liegt bei ca. ${price.eur} €.`
-        : `Der Neupreis liegt bei ca. ${price.eur} € für ${s.ml} ml. Bei 75 % Füllstand liegt der Preis schon unter unserem Mindestwert von ${PRICING.minValueEuro} €.`,
+      a: `Den Preis legt der Verkäufer fest. Zur Orientierung: ${s.ml} ml kosten neu ca. ${price.eur} €. Ein Flakon mit 75 % Füllstand enthält davon noch Duft für ca. ${example.part} €. Gebraucht sollte er weniger kosten. Dazu kommen ${PRICING.checkFeeEuro} € für die Prüfung.`,
     },
     {
-      q: `Wie viel bekomme ich für meinen Flakon ${name}?`,
-      a: `Als Verkäufer bekommst du ca. ${PRICING.sellerSharePercent} % vom anteiligen Neupreis. ${lowest ? `Bei ${s.ml} ml und ${example.buy.ok ? 75 : lowest.fill} % Füllstand sind das ca. ${(example.buy.ok ? example : lowest).sell.low} bis ${(example.buy.ok ? example : lowest).sell.high} €. ` : ""}Den festen Preis schlagen wir dir nach dem Eintrag vor.`,
+      q: `Was kostet es, meinen Flakon ${name} zu verkaufen?`,
+      a: `Eintragen ist kostenlos. Du bestimmst deinen Preis. Beim Verkauf behalten wir ${PRICING.commissionPercent} % Provision ein.`,
     },
     s.faq,
     { q: `Kann ich ${name} jetzt schon kaufen?`, a: "Nein, wir starten bald. Mit der Wunschliste erfährst du zuerst, wenn ein geprüfter Flakon da ist." },
@@ -64,7 +59,7 @@ export default async function DuftSeite({ params }: Props) {
 
   return (
     <>
-      <Header dark cta={{ href: sellHref, label: "Preis schätzen" }} />
+      <Header dark cta={{ href: sellHref, label: "Flakon eintragen" }} />
       <main>
         <Breadcrumbs items={[{ name: "Start", path: "/" }, { name: "Düfte", path: "/duft" }, { name: label(s), path: `/duft/${s.slug}` }]} />
         <Hero
@@ -81,36 +76,31 @@ export default async function DuftSeite({ params }: Props) {
         </Hero>
 
         <Section id="preis" className="scroll-mt-16">
-          <h2 className={h2}>Preis je Füllstand</h2>
+          <h2 className={h2}>Neupreis je Füllstand</h2>
           <p className="mt-4 max-w-2xl text-lg text-ink-2">
-            Der Neupreis für {s.ml} ml {s.concentration} liegt bei ca. {price.eur} € {price.exact ? "(Richtpreis im Handel, Dezember 2026)" : "(geschätzt aus dem Preis einer anderen Größe, Dezember 2026)"}. Daraus ergeben sich diese Richtwerte.
+            Der Neupreis für {s.ml} ml {s.concentration} liegt bei ca. {price.eur} € {price.exact ? "(Richtpreis im Handel, Dezember 2026)" : "(geschätzt aus dem Preis einer anderen Größe, Dezember 2026)"}. Die Tabelle zeigt, wie viel davon noch im Flakon steckt.
           </p>
           <div className="mt-8 overflow-x-auto rounded-2xl border border-line">
             <table className="w-full text-left">
-              <caption className="sr-only">Richtwerte für {label(s)}, {s.ml} ml, je Füllstand</caption>
+              <caption className="sr-only">Anteiliger Neupreis für {label(s)}, {s.ml} ml, je Füllstand</caption>
               <thead className="bg-ground text-sm text-ink-2">
-                <tr>{["Füllstand", "Anteiliger Neupreis", "Käufer zahlt", "Verkäufer bekommt"].map((t, i) => <th key={t} scope="col" className={cn("px-3 py-4 font-semibold sm:px-5", i === 1 && "hidden sm:table-cell")}>{t}</th>)}</tr>
+                <tr>{["Füllstand", "Inhalt", "Anteiliger Neupreis"].map((t) => <th key={t} scope="col" className="px-4 py-4 font-semibold sm:px-5">{t}</th>)}</tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.fill} className="border-t border-line">
-                    <th scope="row" className="px-3 py-4 sm:px-5 font-serif text-2xl font-normal">{r.fill} %</th>
-                    <td className="hidden px-5 py-4 text-ink-2 sm:table-cell">ca. {r.part} €</td>
-                    {r.buy.ok ? (
-                      <>
-                        <td className="px-3 py-4 sm:px-5">ca. {r.buy.price} € <span className="block text-sm text-ink-3 sm:inline">+ {PRICING.checkFeeEuro} € Prüfgebühr</span></td>
-                        <td className="px-3 py-4 sm:px-5 font-semibold text-plum">ca. {r.sell.low} bis {r.sell.high} €</td>
-                      </>
-                    ) : (
-                      <td colSpan={2} className="px-3 py-4 sm:px-5 text-sm text-ink-3">Unter unserem Mindestwert von {PRICING.minValueEuro} €</td>
-                    )}
+                    <th scope="row" className="px-4 py-4 font-serif text-2xl font-normal sm:px-5">{r.fill} %</th>
+                    <td className="px-4 py-4 text-ink-2 sm:px-5">ca. {r.ml} ml</td>
+                    <td className="px-4 py-4 font-semibold text-plum sm:px-5">ca. {r.part} €</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-4 max-w-2xl text-sm text-ink-3">Die Werte sind geplante Richtwerte für den Start, keine Angebote. Händler verkaufen Düfte oft mit Rabatt. Vergleiche darum auch den aktuellen Neupreis.</p>
-          <Button asChild className="mt-6"><Link href={sellHref}>Meinen Flakon schätzen</Link></Button>
+          <p className="mt-6 max-w-2xl text-ink-2">
+            <strong className="text-ink">Den Preis bestimmt der Verkäufer.</strong> Er liegt sinnvoll unter dem anteiligen Neupreis. Händler geben oft Rabatt, vergleiche darum auch den aktuellen Neupreis. Beim Verkauf behalten wir {PRICING.commissionPercent} % Provision ein. Der Käufer zahlt {PRICING.checkFeeEuro} € für die Prüfung.
+          </p>
+          <Button asChild className="mt-6"><Link href={sellHref}>Diesen Duft verkaufen</Link></Button>
         </Section>
 
         <Section className="bg-ground" inner="grid gap-12 lg:grid-cols-2">
@@ -148,14 +138,18 @@ export default async function DuftSeite({ params }: Props) {
               </dl>
               <p className="mt-3 leading-relaxed text-ink-2">{batch.note} Die Angaben sind Erfahrungswerte, keine Auskunft des Herstellers. Ein passender Code allein beweist nicht, dass der Inhalt original ist.</p>
             </div>
-            <Link href="/so-pruefen-wir" className="font-semibold text-plum underline-offset-4 hover:underline">So prüfen wir jeden Flakon →</Link>
+            <ul className="flex flex-col gap-2 font-semibold text-plum">
+              <li><Link href="/ratgeber/parfum-batch-code" className="underline-offset-4 hover:underline">Batch-Code finden und lesen →</Link></li>
+              <li><Link href="/ratgeber/parfum-original-erkennen" className="underline-offset-4 hover:underline">Original erkennen in 7 Schritten →</Link></li>
+              <li><Link href="/so-pruefen-wir" className="underline-offset-4 hover:underline">So prüfen wir jeden Flakon →</Link></li>
+            </ul>
           </div>
           <ProtocolCard className="flex-[1_1_340px]" />
         </Section>
 
         <Section id="wunschliste" className="scroll-mt-16 bg-ground" inner="max-w-3xl">
           <h2 className={h2}>{name} auf die Wunschliste</h2>
-          <p className="mt-4 mb-8 text-lg text-ink-2">Es gibt noch keine Angebote. Wir melden uns, sobald ein geprüfter Flakon da ist.</p>
+          <p className="mt-4 mb-8 text-lg text-ink-2">Es gibt noch keine Angebote. Wir melden uns, sobald jemand einen Flakon anbietet.</p>
           <Waitlist scent={{ brand, name }} />
         </Section>
 
