@@ -40,7 +40,7 @@ export default function Home() {
           <Link href="/kaufen" className="group flex flex-col gap-4 rounded-2xl border border-line p-8 transition-colors hover:border-plum">
             <div className="flex items-center justify-between"><IconTile icon={ShieldCheck} tone="check" /><span className="font-mono text-xs text-ink-3">FÜR KÄUFER</span></div>
             <h2 className="text-[40px] leading-tight">Luxusdüfte aus zweiter Hand.</h2>
-            <p className="text-ink-2">Creed, Tom Ford, MFK und mehr, angebrochen und geprüft. Kein Rätselraten wie bei Kleinanzeigen.</p>
+            <p className="text-ink-2">Creed, Tom Ford, MFK und mehr, angebrochen und geprüft. Mit Prüfprotokoll statt Rätselraten.</p>
             <span className="mt-auto inline-flex items-center gap-2 font-semibold text-plum">Wunschliste anlegen <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
           </Link>
         </Section>

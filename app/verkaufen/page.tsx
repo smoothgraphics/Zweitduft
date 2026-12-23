@@ -17,7 +17,7 @@ const faq: QA[] = [
   { q: "Was kostet der Verkauf?", a: `Eintragen ist kostenlos. Beim Verkauf behalten wir ${PRICING.commissionPercent} % vom Verkaufspreis ein.` },
   { q: "Welche Flakons nehmt ihr?", a: "Original-Flakons aus dem Handel in der EU. Keine Tester, keine Abfüllungen, keine Duftzwillinge." },
   { q: "Wer legt den Preis fest?", a: "Du. Wir geben keinen Preis vor. Du kannst deinen Wunschpreis später ändern." },
-  { q: "Wer zahlt den Versand?", a: "Du bekommst ein vorbezahltes Label von uns." },
+  { q: "Wer zahlt den Versand?", a: "Die Versandregeln für Parfum legen wir vor dem Start fest. Du erfährst sie, bevor du etwas verkaufst." },
   { q: "Was passiert bei einer Fälschung?", a: "Der Verkauf findet nicht statt. Die genauen Regeln legen wir vor dem Start fest." },
 ];
 
@@ -46,7 +46,7 @@ export default function Verkaufen() {
             <h2 className="text-[clamp(36px,4.5vw,56px)] leading-none">Was möchtest du für deinen Flakon?</h2>
             <p className="max-w-sm text-sm text-ink-2"><strong className="text-ink">Nicht erlaubt:</strong> Tester, Abfüllungen, Duftzwillinge.</p>
           </div>
-          <div className="mb-8"><Reassure items={["Versand mit unserem vorbezahlten Label", "Geld nach bestandener Prüfung", "Du legst den Preis fest"]} /></div>
+          <div className="mb-8"><Reassure items={["Eintrag kostenlos und unverbindlich", "Geld nach bestandener Prüfung", "Du legst den Preis fest"]} /></div>
           <SellFlow />
         </Section>
 
@@ -68,7 +68,7 @@ export default function Verkaufen() {
           <Steps items={[
             { icon: Search, title: "Flakon eintragen", text: "Duft suchen, Füllstand schätzen. Dauert 2 Minuten." },
             { icon: Tag, title: "Preis festlegen", text: "Du bestimmst deinen Wunschpreis selbst." },
-            { icon: PackageCheck, title: "Einschicken", text: "Nach dem Verkauf mit unserem vorbezahlten Label." },
+            { icon: PackageCheck, title: "Einschicken", text: "Nach dem Verkauf schickst du den Flakon zur Prüfung an uns." },
             { icon: Banknote, title: "Geld erhalten", text: "Sobald der Flakon die Prüfung besteht." },
           ]} />
         </Section>
