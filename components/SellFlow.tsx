@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Bottle } from "@/components/Brand";
 import { ScentSearch } from "@/components/ScentSearch";
 import { Turnstile } from "@/components/Turnstile";
@@ -8,19 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Check, Input, Label, Select } from "@/components/ui/field";
 import { Slider } from "@/components/ui/slider";
 import { ToggleChip, ToggleGroup } from "@/components/ui/toggle-group";
-import { refPrice, type Fragrance } from "@/lib/fragrances";
-import { PRICING, SIZES } from "@/lib/site";
+import { estimate } from "@/lib/estimate";
+import { findBySlug, refPrice, type Fragrance } from "@/lib/fragrances";
+import { SIZES } from "@/lib/site";
 import { submitLead, track } from "@/lib/track";
 import { cn } from "@/lib/utils";
-
-const round5 = (n: number) => Math.round(n / 5) * 5;
-
-export function estimate(newPrice: number, fill: number) {
-  if (!newPrice || newPrice < 10) return null;
-  const part = (newPrice * fill) / 100;
-  const share = PRICING.sellerSharePercent / 100;
-  return { low: round5(part * (share - 0.05)), high: round5(part * (share + 0.05)), ankauf: round5(part * 0.3) };
-}
 
 export function SellFlow() {
   const [step, setStep] = useState(1);
@@ -39,6 +31,16 @@ export function SellFlow() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const started = useRef(false);
+
+  // Duft-Seiten verlinken mit ?duft=creed-aventus&ml=100: Duft und Größe sind dann schon gewählt.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const f = findBySlug(p.get("duft") ?? "");
+    if (!f) return;
+    setScent(f);
+    const s = `${p.get("ml")} ml`;
+    if (SIZES.includes(s)) setSize(s);
+  }, []);
 
   const touch = () => {
     if (!started.current) {
